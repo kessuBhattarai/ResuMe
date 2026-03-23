@@ -11,6 +11,7 @@ export default function App() {
 
   const [index, setIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [status, setStatus] = useState("");
 
   useEffect(() => {
     const timeout = setTimeout(
@@ -55,11 +56,11 @@ export default function App() {
     .then(
       (result) => {
         console.log("SUCCESS:", result.text);
-        alert("Message sent successfully!");
+        setStatus("Message sent successfully!");
       },
       (error) => {
         console.log("ERROR:", error.text); // 👈 VERY IMPORTANT
-        alert("Failed to send message.");
+        setStatus("Failed to send message.");
       }
     );
 
@@ -588,11 +589,17 @@ bg-gradient-to-br from-gray-950 via-slate-900 to-black text-white overflow-hidde
             ></textarea>
 
             <button
+            
               type="submit"
               className="bg-gradient-to-r from-green-500 to-purple-500 py-3 rounded-lg font-semibold hover:scale-105 transition"
             >
               Send Message
             </button>
+            {status && (
+  <p className="text-center mt-4 text-green-400 font-semibold">
+    {status}
+  </p>
+)}
           </form>
         </div>
       </div>
