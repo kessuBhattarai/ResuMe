@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { User, Briefcase, Mail } from "lucide-react";
+import emailjs from "emailjs-com";
 
 export default function App() {
   const line1 = "I'm";
@@ -41,11 +42,37 @@ export default function App() {
       behavior: "smooth",
     });
   };
+ const sendEmail = (e) => {
+  e.preventDefault();
+
+  emailjs
+    .sendForm(
+      "service_v76jwkj",
+      "template_ebg0g2s",
+      e.target,
+      "cxZKyWPGXQMBc2ule"
+    )
+    .then(
+      (result) => {
+        console.log("SUCCESS:", result.text);
+        alert("Message sent successfully!");
+      },
+      (error) => {
+        console.log("ERROR:", error.text); // 👈 VERY IMPORTANT
+        alert("Failed to send message.");
+      }
+    );
+
+  e.target.reset();
+};
 
   return (
     <>
       {/* HERO SECTION */}
-      <div className="relative min-h-screen flex flex-col items-center justify-center bg-gradient-to-r from-green-700 to-orange-900 text-center overflow-hidden">
+      <div
+        className="relative min-h-screen flex flex-col items-center justify-center 
+bg-gradient-to-br from-gray-950 via-slate-900 to-black text-white overflow-hidden"
+      >
         {/* BACKGROUND */}
         <div
           className="absolute inset-0 z-0 
@@ -57,7 +84,7 @@ export default function App() {
         <div className="absolute bottom-10 right-10 w-52 h-52 bg-white/20 rounded-full blur-2xl z-0"></div>
 
         {/* CONTENT */}
-        <div className="relative z-10 flex flex-col items-center">
+        <div className="relative z-10 flex flex-col items-center text-white">
           {/* TEXT */}
           <div className="min-h-[120px] flex flex-col justify-center">
             <h1 className="text-3xl font-bold">{currentText[0] || ""}</h1>
@@ -74,9 +101,9 @@ export default function App() {
             <div className="flex flex-col items-center">
               <div
                 onClick={() => scrollToSection("about")}
-                className="w-16 h-16 rounded-full bg-white flex items-center justify-center 
+                className="w-16 h-16 rounded-full bg-black flex items-center justify-center 
                 shadow-md cursor-pointer transition-all duration-300 
-                hover:scale-110 hover:bg-green-100 
+                hover:scale-110 hover:bg-black-100 
                 hover:shadow-[0_0_25px_rgba(34,197,94,0.8)]"
               >
                 <User size={40} />
@@ -88,9 +115,9 @@ export default function App() {
             <div className="flex flex-col items-center">
               <div
                 onClick={() => scrollToSection("experience")}
-                className="w-16 h-16 rounded-full bg-white flex items-center justify-center 
+                className="w-16 h-16 rounded-full bg-black flex items-center justify-center 
                 shadow-md cursor-pointer transition-all duration-300 
-                hover:scale-110 hover:bg-green-100 
+                hover:scale-110 hover:bg-black-100 
                 hover:shadow-[0_0_25px_rgba(59,130,246,0.8)]"
               >
                 <Briefcase size={40} />
@@ -102,9 +129,9 @@ export default function App() {
             <div className="flex flex-col items-center">
               <div
                 onClick={() => scrollToSection("contact")}
-                className="w-16 h-16 rounded-full bg-white flex items-center justify-center 
+                className="w-16 h-16 rounded-full bg-black flex items-center justify-center 
                 shadow-md cursor-pointer transition-all duration-300 
-                hover:scale-110 hover:bg-green-100 
+                hover:scale-110 hover:bg-black-100 
                 hover:shadow-[0_0_25px_rgba(236,72,153,0.8)]"
               >
                 <Mail size={40} />
@@ -118,7 +145,7 @@ export default function App() {
       {/* ABOUT SECTION */}
       <div
         id="about"
-        className="min-h-screen flex items-center justify-center px-6 py-16 bg-gradient-to-r from-purple-3000 to-purple-500"
+        className="min-h-screen flex items-center justify-center px-6 py-16 bg-gray-100"
       >
         <div className="max-w-6xl w-full grid md:grid-cols-2 gap-12 items-center">
           {/* LEFT: IMAGE CARD */}
@@ -201,7 +228,9 @@ export default function App() {
           <div className="mb-12 ml-12 relative p-4 rounded-xl hover:bg-white hover:shadow-md transition">
             <div className="absolute -left-8 top-2 w-4 h-4 bg-indigo-500 rounded-full"></div>
 
-            <h3 className="text-xl font-bold">Career Research & Development</h3>
+            <h3 className="text-xl font-bold">
+              Career Development & Job Search
+            </h3>
 
             <p className="text-md font-semibold text-gray-700">
               United Kingdom
@@ -431,6 +460,67 @@ export default function App() {
           </div>
         </div>
       </div>
+      {/* PROJECTS SECTION */}
+<div id="projects" className="min-h-screen bg-gray-950 text-white py-20 px-6">
+  <h2 className="text-4xl font-bold text-center mb-16">Projects</h2>
+
+  <div className="max-w-5xl mx-auto grid md:grid-cols-2 gap-10">
+    
+    {/* PROJECT CARD */}
+    <div className="group relative bg-gray-900 rounded-2xl p-6 shadow-lg hover:shadow-2xl transition duration-300">
+      
+      {/* glow effect */}
+      <div className="absolute -inset-1 bg-gradient-to-r from-green-500 to-purple-500 rounded-2xl blur opacity-20 group-hover:opacity-40 transition"></div>
+
+      <div className="relative z-10">
+        
+        {/* TITLE */}
+        <h3 className="text-2xl font-bold mb-3">NotesMe App</h3>
+
+        {/* DESCRIPTION */}
+        <p className="text-gray-300 mb-4 leading-relaxed">
+          A modern notes management application built using React. 
+          Users can create, edit, and delete notes with a clean and responsive UI. 
+          The app focuses on smooth user experience and efficient state management.
+        </p>
+
+        {/* TECH STACK */}
+        <div className="flex flex-wrap gap-2 mb-6">
+          {["React", "JavaScript", "CSS", "State Management"].map((tech, i) => (
+            <span
+              key={i}
+              className="px-3 py-1 text-sm bg-gray-800 rounded-full"
+            >
+              {tech}
+            </span>
+          ))}
+        </div>
+
+        {/* BUTTONS */}
+        <div className="flex space-x-4">
+          <a
+            href="https://your-live-demo-link.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 bg-green-500 rounded-lg hover:scale-105 transition"
+          >
+            Live Demo
+          </a>
+
+          <a
+            href="https://github.com/your-username/notesme"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="px-4 py-2 border border-gray-500 rounded-lg hover:bg-gray-800 transition"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
       {/* CONTACT SECTION */}
       <div
         id="contact"
@@ -439,11 +529,11 @@ export default function App() {
         <h2 className="text-4xl font-bold text-center mb-8">Contact Me</h2>
 
         <p className="text-center text-gray-300 mb-12 max-w-xl mx-auto">
-          I'm currently open to opportunities in MERN Stack DEvelopment.
-          Feel free to reach out if you'd like to work together or just connect.
+          I'm currently open to opportunities in MERN Stack Development. Feel
+          free to reach out if you'd like to work together or just connect.
         </p>
 
-        <div className="max-w-3xl mx-auto grid md:grid-cols-2 gap-8 text-center">
+        <div className="max-w-3xl mx-auto grid md:grid-cols-3 gap-8 text-center">
           {/* EMAIL */}
           <div className="p-6 bg-gray-800 rounded-xl hover:shadow-lg transition">
             <h3 className="text-lg font-semibold mb-2">Email</h3>
@@ -452,6 +542,17 @@ export default function App() {
               className="text-green-400 hover:underline"
             >
               er.kessu@gmail.com
+            </a>
+          </div>
+          <div className="p-6 bg-gray-800 rounded-xl hover:shadow-lg transition">
+            <h3 className="text-lg font-semibold mb-2">LinkedIn</h3>
+            <a
+              href="https://www.linkedin.com/in/ghanashayam-bhattarai-0738a21a3/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-green-400 hover:underline"
+            >
+              View Profile
             </a>
           </div>
 
@@ -464,23 +565,26 @@ export default function App() {
 
         {/* OPTIONAL FORM */}
         <div className="max-w-xl mx-auto mt-16">
-          <form className="flex flex-col space-y-4">
+          <form onSubmit={sendEmail} className="flex flex-col space-y-4">
             <input
               type="text"
+              name="user_name"
               placeholder="Your Name"
-              className="p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none"
+              className="p-3 rounded-lg bg-gray-800 border border-gray-700"
             />
 
             <input
               type="email"
+              name="user_email"
               placeholder="Your Email"
-              className="p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none"
+              className="p-3 rounded-lg bg-gray-800 border border-gray-700"
             />
 
             <textarea
+              name="message"
               placeholder="Your Message"
               rows="4"
-              className="p-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none"
+              className="p-3 rounded-lg bg-gray-800 border border-gray-700"
             ></textarea>
 
             <button
